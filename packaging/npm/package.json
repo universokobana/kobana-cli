@@ -1,0 +1,32 @@
+{
+  "name": "kobana-cli",
+  "version": "0.0.0",
+  "description": "CLI for the Kobana financial API (v1 and v2)",
+  "keywords": ["kobana", "cli", "boleto", "pix", "api"],
+  "homepage": "https://github.com/universokobana/kobana-cli",
+  "bugs": "https://github.com/universokobana/kobana-cli/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/universokobana/kobana-cli.git",
+    "directory": "packaging/npm"
+  },
+  "license": "MIT",
+  "bin": {
+    "kobana": "bin/kobana.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "bin/",
+    "lib.js",
+    "install.js",
+    "checksums.json",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "os": ["darwin", "linux", "win32"],
+  "cpu": ["x64", "arm64"]
+}
