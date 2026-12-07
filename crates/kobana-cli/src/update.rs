@@ -75,6 +75,7 @@ async fn fetch_release(tag: &str) -> Result<GitHubRelease, KobanaError> {
 pub enum InstallMethod {
     Homebrew,
     Winget,
+    Npm,
     Package,
     Cargo,
     Standalone,
@@ -86,6 +87,7 @@ impl InstallMethod {
         match self {
             Self::Homebrew => "homebrew",
             Self::Winget => "winget",
+            Self::Npm => "npm",
             Self::Package => "package",
             Self::Cargo => "cargo",
             Self::Standalone => "standalone",
@@ -105,7 +107,10 @@ pub fn detect_install_method() -> InstallMethod {
 
 /// `path` must be lowercase.
 fn classify_install_path(path: &str) -> InstallMethod {
-    if path.contains("cellar/kobana")
+    // First: a global npm under Homebrew lives in /opt/homebrew/lib/node_modules
+    if path.contains("/node_modules/") || path.contains("\\node_modules\\") {
+        InstallMethod::Npm
+    } else if path.contains("cellar/kobana")
         || path.contains("/opt/homebrew/")
         || path.contains("linuxbrew")
     {
@@ -129,6 +134,7 @@ fn install_command(method: &InstallMethod) -> &'static str {
     match method {
         InstallMethod::Homebrew => "brew upgrade kobana",
         InstallMethod::Winget => "winget upgrade Kobana.CLI",
+        InstallMethod::Npm => "npm install -g kobana-cli@latest",
         InstallMethod::Package => {
             "sudo apt update && sudo apt install --only-upgrade kobana  # or: sudo dnf upgrade kobana"
         }
@@ -257,7 +263,10 @@ pub async fn handle_update(check_only: bool, as_json: bool) -> Result<(), Kobana
 
     // Ask for confirmation before running anything destructive.
     let prompt = match method {
-        InstallMethod::Homebrew | InstallMethod::Winget | InstallMethod::Cargo => trf!(
+        InstallMethod::Homebrew
+        | InstallMethod::Winget
+        | InstallMethod::Npm
+        | InstallMethod::Cargo => trf!(
             pt: "Rodar `{command}` agora?",
             en: "Run `{command}` now?",
             es: "¿Ejecutar `{command}` ahora?",
@@ -317,6 +326,7 @@ pub async fn handle_update(check_only: bool, as_json: bool) -> Result<(), Kobana
     match method {
         InstallMethod::Homebrew => run_shell_command("brew", &["upgrade", "kobana"]),
         InstallMethod::Winget => run_shell_command("winget", &["upgrade", "Kobana.CLI"]),
+        InstallMethod::Npm => run_shell_command("npm", &["install", "-g", "kobana-cli@latest"]),
         InstallMethod::Cargo => run_shell_command(
             "cargo",
             &[
@@ -632,6 +642,18 @@ mod tests {
             (
                 "c:\\users\\a\\appdata\\local\\microsoft\\winget\\packages\\kobana.cli_x\\kobana.exe",
                 InstallMethod::Winget,
+            ),
+            (
+                "/home/a/.nvm/versions/node/v22/lib/node_modules/kobana-cli/vendor/kobana",
+                InstallMethod::Npm,
+            ),
+            (
+                "/opt/homebrew/lib/node_modules/kobana-cli/vendor/kobana",
+                InstallMethod::Npm,
+            ),
+            (
+                "c:\\users\\a\\appdata\\roaming\\npm\\node_modules\\kobana-cli\\vendor\\kobana.exe",
+                InstallMethod::Npm,
             ),
             ("/usr/bin/kobana", InstallMethod::Package),
             ("/home/a/.cargo/bin/kobana", InstallMethod::Cargo),
