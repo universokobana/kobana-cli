@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Instalação por npm** — `npm install -g kobana-cli` instala o comando `kobana` em macOS, Linux e Windows. O pacote baixa da release do GitHub o binário da plataforma (no `postinstall`, ou na primeira execução quando os scripts de instalação estão bloqueados) e confere o SHA-256 gravado dentro do pacote; uma soma que não confere interrompe a instalação. A publicação sai do release workflow, com proveniência do npm, e é pulada com aviso sem o segredo `NPM_TOKEN`. `kobana update` reconhece a instalação por npm e sugere `npm install -g kobana-cli@latest`
+
 ## [0.16.0] - 2026-11-22
 
 ### Changed
