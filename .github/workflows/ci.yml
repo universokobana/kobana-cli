@@ -211,7 +211,6 @@ jobs:
       attestations: write
     env:
       WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
     outputs:
       site_built: ${{ steps.repo.outputs.built }}
     steps:
@@ -260,23 +259,35 @@ jobs:
           generate_release_notes: true
           files: artifacts/**/*
 
-      # After the release: the package downloads its binary from the release
-      # assets and pins their SHA-256 in checksums.json. Provenance links the
-      # npm version to this workflow run.
-      - name: Set up Node (npm registry auth)
-        if: env.NPM_TOKEN != ''
+      # Trusted publishing (OIDC): no npm token. The publisher is set on the
+      # package page, so the first version is published by hand; until then the
+      # package does not exist and this step is skipped. The package downloads
+      # its binary from the release assets and pins their SHA-256 in
+      # checksums.json, so it runs after the release is created.
+      - name: Check npm package
+        id: npm
+        run: |
+          if npm view kobana-cli version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::kobana-cli is not on npm yet - publish the first version by hand, then add the trusted publisher"
+          fi
+
+      - name: Set up Node (npm registry)
+        if: steps.npm.outputs.exists == 'true'
         uses: actions/setup-node@v5
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
       - name: Publish to npm
-        if: env.NPM_TOKEN != ''
+        if: steps.npm.outputs.exists == 'true'
         continue-on-error: true
         env:
-          NODE_AUTH_TOKEN: ${{ env.NPM_TOKEN }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships npm 10
+          npm install -g npm@11
           node packaging/npm/prepare.js "$VERSION" artifacts
           cd packaging/npm
           # A rerun of the same release must not fail on an existing version
@@ -284,7 +295,7 @@ jobs:
             echo "kobana-cli@${VERSION#v} is already on npm"
             exit 0
           fi
-          npm publish --provenance --access public
+          npm publish --access public
 
       - name: Update Homebrew tap
         env:

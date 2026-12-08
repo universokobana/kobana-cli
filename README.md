@@ -237,8 +237,8 @@ npm install -g kobana-cli
 
 O pacote não traz o código: no `postinstall` ele baixa da release do GitHub o
 binário da sua plataforma e confere o SHA-256, que vai gravado dentro do próprio
-pacote. Se o gerenciador bloquear scripts de instalação (`--ignore-scripts`, a
-configuração padrão do npm 11 e do pnpm), o download acontece na primeira
+pacote. Se o gerenciador bloquear scripts de instalação (`--ignore-scripts`, o
+padrão do npm 12 e do pnpm), o download acontece na primeira
 execução de `kobana`. Cada versão publicada tem proveniência do npm, ligando-a
 ao workflow que a gerou. Requer Node 18 ou mais novo.
 
