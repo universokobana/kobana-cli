@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-08
+
 ### Changed
 
 - **Os binários das releases passam a se chamar `kobana-cli-<sistema>-<arquitetura>`** — `kobana-cli-linux-amd64`, `kobana-cli-linux-arm64`, `kobana-cli-darwin-amd64`, `kobana-cli-darwin-arm64` e `kobana-cli-windows-amd64.exe` (antes `kobana-…`), alinhados ao nome do repositório e do pacote. O `install.sh`, o `kobana update`, a fórmula do Homebrew, o pacote npm e as docs usam os nomes novos. Os `.deb` e `.rpm` não mudam. Um `kobana` instalado até a v0.16.0 por binário ou `install.sh` não atualiza sozinho para esta versão (o `kobana update` procura o nome antigo): rode o `install.sh` de novo uma vez. Homebrew, apt, dnf, WinGet e npm não são afetados
