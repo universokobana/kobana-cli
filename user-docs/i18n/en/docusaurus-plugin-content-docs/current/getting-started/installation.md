@@ -73,12 +73,12 @@ The WinGet catalog listing is under review by Microsoft. Until it is out, use th
 ## npm (macOS, Linux and Windows)
 
 ```bash
-npm install -g kobana-cli
+npm install -g @kobana/cli
 ```
 
 The package does not ship the code: it downloads the binary for your platform from the GitHub release and checks the SHA-256, which is stored inside the package itself. If your package manager blocks install scripts (`--ignore-scripts`, the default in npm 12 and pnpm), the download happens the first time you run `kobana`. Requires Node 18 or newer.
 
-To update: `kobana update`, which runs `npm install -g kobana-cli@latest`.
+To update: `kobana update`, which runs `npm install -g @kobana/cli@latest`.
 
 ## Prebuilt binaries
 

@@ -267,10 +267,10 @@ jobs:
       - name: Check npm package
         id: npm
         run: |
-          if npm view kobana-cli version >/dev/null 2>&1; then
+          if npm view @kobana/cli version >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::kobana-cli is not on npm yet - publish the first version by hand, then add the trusted publisher"
+            echo "::notice::@kobana/cli is not on npm yet - publish the first version by hand, then add the trusted publisher"
           fi
 
       - name: Set up Node (npm registry)
@@ -291,8 +291,8 @@ jobs:
           node packaging/npm/prepare.js "$VERSION" artifacts
           cd packaging/npm
           # A rerun of the same release must not fail on an existing version
-          if npm view "kobana-cli@${VERSION#v}" version >/dev/null 2>&1; then
-            echo "kobana-cli@${VERSION#v} is already on npm"
+          if npm view "@kobana/cli@${VERSION#v}" version >/dev/null 2>&1; then
+            echo "@kobana/cli@${VERSION#v} is already on npm"
             exit 0
           fi
           npm publish --access public

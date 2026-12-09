@@ -73,12 +73,12 @@ La publicación en el catálogo de WinGet está en revisión por Microsoft. Hast
 ## npm (macOS, Linux y Windows)
 
 ```bash
-npm install -g kobana-cli
+npm install -g @kobana/cli
 ```
 
 El paquete no trae el código: descarga de la release de GitHub el binario de tu plataforma y verifica el SHA-256, que va guardado dentro del propio paquete. Si el gestor bloquea los scripts de instalación (`--ignore-scripts`, el valor por defecto de npm 12 y de pnpm), la descarga ocurre la primera vez que ejecutas `kobana`. Requiere Node 18 o más nuevo.
 
-Para actualizar: `kobana update`, que ejecuta `npm install -g kobana-cli@latest`.
+Para actualizar: `kobana update`, que ejecuta `npm install -g @kobana/cli@latest`.
 
 ## Binarios listos
 

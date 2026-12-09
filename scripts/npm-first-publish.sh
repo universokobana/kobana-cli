@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes the first version of kobana-cli to npm by hand.
+# Publishes the first version of @kobana/cli to npm by hand.
 #
 # npm trusted publishing is configured on the package page, so the package has
 # to exist before the release workflow can publish it. Run this once, logged in
@@ -26,15 +26,17 @@ command -v npm >/dev/null || { echo "npm not found" >&2; exit 1; }
 
 if [ -z "${DRY_RUN:-}" ]; then
   npm whoami >/dev/null 2>&1 || { echo "Not logged in to npm: run 'npm login' first" >&2; exit 1; }
-  if npm view "kobana-cli@$VERSION" version >/dev/null 2>&1; then
-    echo "kobana-cli@$VERSION is already on npm" >&2
+  if npm view "@kobana/cli@$VERSION" version >/dev/null 2>&1; then
+    echo "@kobana/cli@$VERSION is already on npm" >&2
     exit 1
   fi
 fi
 
 WORK="$(mktemp -d)"
-# prepare.js stamps the version into package.json: put it back on the way out
-trap 'git -C "$ROOT" checkout -- packaging/npm/package.json; rm -rf "$WORK"' EXIT
+# prepare.js stamps the version into package.json: put the original back on the
+# way out (from a copy, so uncommitted edits to the file survive)
+cp "$ROOT/packaging/npm/package.json" "$WORK/package.json.orig"
+trap 'cp "$WORK/package.json.orig" "$ROOT/packaging/npm/package.json"; rm -rf "$WORK"' EXIT
 
 echo "Downloading the v$VERSION assets..."
 for asset in "${ASSETS[@]}"; do
@@ -50,7 +52,7 @@ if [ -n "${DRY_RUN:-}" ]; then
 else
   npm publish --access public
   echo
-  echo "Published kobana-cli@$VERSION. Next: npmjs.com > kobana-cli > Settings >"
+  echo "Published @kobana/cli@$VERSION. Next: npmjs.com > @kobana/cli > Settings >"
   echo "Trusted publisher > GitHub Actions: owner universokobana, repository"
   echo "kobana-cli, workflow ci.yml (leave environment empty)."
 fi

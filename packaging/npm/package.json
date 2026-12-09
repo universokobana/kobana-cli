@@ -1,5 +1,5 @@
 {
-  "name": "kobana-cli",
+  "name": "@kobana/cli",
   "version": "0.0.0",
   "description": "CLI for the Kobana financial API (v1 and v2)",
   "keywords": ["kobana", "cli", "boleto", "pix", "api"],

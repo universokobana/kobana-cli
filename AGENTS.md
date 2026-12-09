@@ -25,7 +25,7 @@ CI runs on every push and PR to `main` via GitHub Actions (`.github/workflows/ci
 
 Release commits also sign the artifacts: macOS (Developer ID + notarization), Windows (Authenticode via Azure Key Vault, `scripts/azure-sign.ps1`) and Linux (GPG, `scripts/publish-linux-repo.sh`), all modeled on kia-desktop. Each step is skipped with a warning when its secrets are missing. Secrets: `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`, `AZURE_KV_URL`, `AZURE_KV_CERT_NAME`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`, optional `AZURE_SIGN_TS_URL`, `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`.
 
-The release also publishes the `kobana-cli` package to npm (`packaging/npm`: a thin wrapper that downloads the release binary and checks the SHA-256 that `prepare.js` pins in `checksums.json`), uses npm trusted publishing (OIDC, no token): the publisher is configured on the package page, so the first version is published by hand and the CI step is skipped while the package does not exist on npm (`scripts/npm-first-publish.sh` does that first publish). Its tests run with `node --test packaging/npm/*.test.js`.
+The release also publishes the `@kobana/cli` package to npm (`packaging/npm`: a thin wrapper that downloads the release binary and checks the SHA-256 that `prepare.js` pins in `checksums.json`), uses npm trusted publishing (OIDC, no token): the publisher is configured on the package page, so the first version is published by hand and the CI step is skipped while the package does not exist on npm (`scripts/npm-first-publish.sh` does that first publish). Its tests run with `node --test packaging/npm/*.test.js`.
 
 ### How to create a release
 

@@ -134,7 +134,7 @@ fn install_command(method: &InstallMethod) -> &'static str {
     match method {
         InstallMethod::Homebrew => "brew upgrade kobana",
         InstallMethod::Winget => "winget upgrade Kobana.CLI",
-        InstallMethod::Npm => "npm install -g kobana-cli@latest",
+        InstallMethod::Npm => "npm install -g @kobana/cli@latest",
         InstallMethod::Package => {
             "sudo apt update && sudo apt install --only-upgrade kobana  # or: sudo dnf upgrade kobana"
         }
@@ -326,7 +326,7 @@ pub async fn handle_update(check_only: bool, as_json: bool) -> Result<(), Kobana
     match method {
         InstallMethod::Homebrew => run_shell_command("brew", &["upgrade", "kobana"]),
         InstallMethod::Winget => run_shell_command("winget", &["upgrade", "Kobana.CLI"]),
-        InstallMethod::Npm => run_shell_command("npm", &["install", "-g", "kobana-cli@latest"]),
+        InstallMethod::Npm => run_shell_command("npm", &["install", "-g", "@kobana/cli@latest"]),
         InstallMethod::Cargo => run_shell_command(
             "cargo",
             &[
@@ -644,15 +644,15 @@ mod tests {
                 InstallMethod::Winget,
             ),
             (
-                "/home/a/.nvm/versions/node/v22/lib/node_modules/kobana-cli/vendor/kobana",
+                "/home/a/.nvm/versions/node/v22/lib/node_modules/@kobana/cli/vendor/kobana",
                 InstallMethod::Npm,
             ),
             (
-                "/opt/homebrew/lib/node_modules/kobana-cli/vendor/kobana",
+                "/opt/homebrew/lib/node_modules/@kobana/cli/vendor/kobana",
                 InstallMethod::Npm,
             ),
             (
-                "c:\\users\\a\\appdata\\roaming\\npm\\node_modules\\kobana-cli\\vendor\\kobana.exe",
+                "c:\\users\\a\\appdata\\roaming\\npm\\node_modules\\@kobana\\cli\\vendor\\kobana.exe",
                 InstallMethod::Npm,
             ),
             ("/usr/bin/kobana", InstallMethod::Package),

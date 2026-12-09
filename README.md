@@ -234,7 +234,7 @@ Para atualizar: `winget upgrade Kobana.CLI`.
 ### npm (macOS, Linux e Windows)
 
 ```bash
-npm install -g kobana-cli
+npm install -g @kobana/cli
 ```
 
 O pacote não traz o código: no `postinstall` ele baixa da release do GitHub o
@@ -244,7 +244,7 @@ padrão do npm 12 e do pnpm), o download acontece na primeira
 execução de `kobana`. Cada versão publicada tem proveniência do npm, ligando-a
 ao workflow que a gerou. Requer Node 18 ou mais novo.
 
-Para atualizar: `kobana update` (roda `npm install -g kobana-cli@latest`).
+Para atualizar: `kobana update` (roda `npm install -g @kobana/cli@latest`).
 
 ### Binários pré-compilados
 
