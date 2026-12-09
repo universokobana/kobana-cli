@@ -229,6 +229,8 @@ winget install Kobana.CLI
 
 Para atualizar: `winget upgrade Kobana.CLI`.
 
+> A publicação no catálogo do WinGet está em análise pela Microsoft. Até ela sair, use o binário `kobana-windows-amd64.exe` da página de Releases.
+
 ### npm (macOS, Linux e Windows)
 
 ```bash
