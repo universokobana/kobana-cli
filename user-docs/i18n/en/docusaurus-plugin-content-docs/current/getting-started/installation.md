@@ -67,7 +67,7 @@ winget install Kobana.CLI
 To update: `winget upgrade Kobana.CLI`.
 
 :::note
-The WinGet catalog listing is under review by Microsoft. Until it is out, use the `kobana-windows-amd64.exe` binary, in the section below.
+The WinGet catalog listing is under review by Microsoft. Until it is out, use the `kobana-cli-windows-amd64.exe` binary, in the section below.
 :::
 
 ## npm (macOS, Linux and Windows)
@@ -86,17 +86,17 @@ Download the file for your platform from the [Releases page](https://github.com/
 
 | Platform | File |
 |---|---|
-| Linux x86_64 | [`kobana-linux-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-linux-amd64) |
-| Linux ARM64 | [`kobana-linux-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-linux-arm64) |
-| macOS Intel | [`kobana-darwin-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-darwin-amd64) |
-| macOS Apple Silicon | [`kobana-darwin-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-darwin-arm64) |
-| Windows x86_64 | [`kobana-windows-amd64.exe`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-windows-amd64.exe) |
+| Linux x86_64 | [`kobana-cli-linux-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-linux-amd64) |
+| Linux ARM64 | [`kobana-cli-linux-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-linux-arm64) |
+| macOS Intel | [`kobana-cli-darwin-amd64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-darwin-amd64) |
+| macOS Apple Silicon | [`kobana-cli-darwin-arm64`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-darwin-arm64) |
+| Windows x86_64 | [`kobana-cli-windows-amd64.exe`](https://github.com/universokobana/kobana-cli/releases/latest/download/kobana-cli-windows-amd64.exe) |
 
 The names are direct download links for the latest version. On macOS and Linux, make the file executable and move it onto your `PATH`:
 
 ```bash
-chmod +x kobana-darwin-arm64
-sudo mv kobana-darwin-arm64 /usr/local/bin/kobana
+chmod +x kobana-cli-darwin-arm64
+sudo mv kobana-cli-darwin-arm64 /usr/local/bin/kobana
 ```
 
 ## Verify the origin
@@ -104,7 +104,7 @@ sudo mv kobana-darwin-arm64 /usr/local/bin/kobana
 The macOS binaries are signed and notarized by Apple, and the Windows one has an Authenticode signature. Each binary also has a provenance attestation (GitHub Artifact Attestations, signed through Sigstore). To check that it was built by this repository, with the [GitHub CLI](https://cli.github.com/) installed:
 
 ```bash
-gh attestation verify kobana-linux-amd64 --repo universokobana/kobana-cli
+gh attestation verify kobana-cli-linux-amd64 --repo universokobana/kobana-cli
 ```
 
 The SHA-256 that the script and `kobana update` check comes from the same place as the binary, so it only catches corruption in the download; the attestation is the independent check.

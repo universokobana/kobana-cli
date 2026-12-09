@@ -59,21 +59,21 @@ jobs:
         include:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
-            artifact: kobana-linux-amd64
+            artifact: kobana-cli-linux-amd64
             nfpm_arch: amd64
           - os: ubuntu-latest
             target: aarch64-unknown-linux-gnu
-            artifact: kobana-linux-arm64
+            artifact: kobana-cli-linux-arm64
             nfpm_arch: arm64
           - os: macos-latest
             target: x86_64-apple-darwin
-            artifact: kobana-darwin-amd64
+            artifact: kobana-cli-darwin-amd64
           - os: macos-latest
             target: aarch64-apple-darwin
-            artifact: kobana-darwin-arm64
+            artifact: kobana-cli-darwin-arm64
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            artifact: kobana-windows-amd64.exe
+            artifact: kobana-cli-windows-amd64.exe
 
     steps:
       - uses: actions/checkout@v5
@@ -303,10 +303,10 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           # Compute SHA256 for each binary
-          SHA_DARWIN_ARM64=$(shasum -a 256 artifacts/kobana-darwin-arm64/kobana-darwin-arm64 | cut -d' ' -f1)
-          SHA_DARWIN_AMD64=$(shasum -a 256 artifacts/kobana-darwin-amd64/kobana-darwin-amd64 | cut -d' ' -f1)
-          SHA_LINUX_ARM64=$(shasum -a 256 artifacts/kobana-linux-arm64/kobana-linux-arm64 | cut -d' ' -f1)
-          SHA_LINUX_AMD64=$(shasum -a 256 artifacts/kobana-linux-amd64/kobana-linux-amd64 | cut -d' ' -f1)
+          SHA_DARWIN_ARM64=$(shasum -a 256 artifacts/kobana-cli-darwin-arm64/kobana-cli-darwin-arm64 | cut -d' ' -f1)
+          SHA_DARWIN_AMD64=$(shasum -a 256 artifacts/kobana-cli-darwin-amd64/kobana-cli-darwin-amd64 | cut -d' ' -f1)
+          SHA_LINUX_ARM64=$(shasum -a 256 artifacts/kobana-cli-linux-arm64/kobana-cli-linux-arm64 | cut -d' ' -f1)
+          SHA_LINUX_AMD64=$(shasum -a 256 artifacts/kobana-cli-linux-amd64/kobana-cli-linux-amd64 | cut -d' ' -f1)
 
           # Generate formula
           cat > /tmp/kobana.rb << FORMULA
@@ -318,22 +318,22 @@ jobs:
 
             on_macos do
               on_arm do
-                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-darwin-arm64"
+                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-cli-darwin-arm64"
                 sha256 "${SHA_DARWIN_ARM64}"
               end
               on_intel do
-                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-darwin-amd64"
+                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-cli-darwin-amd64"
                 sha256 "${SHA_DARWIN_AMD64}"
               end
             end
 
             on_linux do
               on_arm do
-                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-linux-arm64"
+                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-cli-linux-arm64"
                 sha256 "${SHA_LINUX_ARM64}"
               end
               on_intel do
-                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-linux-amd64"
+                url "https://github.com/universokobana/kobana-cli/releases/download/${VERSION}/kobana-cli-linux-amd64"
                 sha256 "${SHA_LINUX_AMD64}"
               end
             end

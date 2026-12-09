@@ -19,7 +19,7 @@ REPO="universokobana/kobana-cli"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="${1:-$(grep '^version' "$ROOT/crates/kobana-cli/Cargo.toml" | head -1 | sed 's/.*"\(.*\)".*/\1/')}"
 VERSION="${VERSION#v}"
-ASSETS=(kobana-darwin-amd64 kobana-darwin-arm64 kobana-linux-amd64 kobana-linux-arm64 kobana-windows-amd64.exe)
+ASSETS=(kobana-cli-darwin-amd64 kobana-cli-darwin-arm64 kobana-cli-linux-amd64 kobana-cli-linux-arm64 kobana-cli-windows-amd64.exe)
 
 command -v node >/dev/null || { echo "node not found" >&2; exit 1; }
 command -v npm >/dev/null || { echo "npm not found" >&2; exit 1; }

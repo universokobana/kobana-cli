@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Os binários das releases passam a se chamar `kobana-cli-<sistema>-<arquitetura>`** — `kobana-cli-linux-amd64`, `kobana-cli-linux-arm64`, `kobana-cli-darwin-amd64`, `kobana-cli-darwin-arm64` e `kobana-cli-windows-amd64.exe` (antes `kobana-…`), alinhados ao nome do repositório e do pacote. O `install.sh`, o `kobana update`, a fórmula do Homebrew, o pacote npm e as docs usam os nomes novos. Os `.deb` e `.rpm` não mudam. Um `kobana` instalado até a v0.16.0 por binário ou `install.sh` não atualiza sozinho para esta versão (o `kobana update` procura o nome antigo): rode o `install.sh` de novo uma vez. Homebrew, apt, dnf, WinGet e npm não são afetados
+
 ### Added
 
 - **Instalação por npm** — `npm install -g @kobana/cli` instala o comando `kobana` em macOS, Linux e Windows. O pacote baixa da release do GitHub o binário da plataforma (no `postinstall`, ou na primeira execução quando os scripts de instalação estão bloqueados) e confere o SHA-256 gravado dentro do pacote; uma soma que não confere interrompe a instalação. A publicação sai do release workflow por trusted publishing (OIDC, sem token), com proveniência do npm; a primeira versão é publicada à mão, e o passo é pulado enquanto o pacote não existe. `kobana update` reconhece a instalação por npm e sugere `npm install -g @kobana/cli@latest`

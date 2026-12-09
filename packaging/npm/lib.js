@@ -15,8 +15,8 @@ const VENDOR = path.join(__dirname, 'vendor');
 // x64 build through emulation: there is no native one.
 function assetName(platform = process.platform, arch = process.arch) {
   const cpu = { x64: 'amd64', arm64: 'arm64' }[arch];
-  if (platform === 'win32' && cpu) return 'kobana-windows-amd64.exe';
-  if ((platform === 'darwin' || platform === 'linux') && cpu) return `kobana-${platform}-${cpu}`;
+  if (platform === 'win32' && cpu) return 'kobana-cli-windows-amd64.exe';
+  if ((platform === 'darwin' || platform === 'linux') && cpu) return `kobana-cli-${platform}-${cpu}`;
   return null;
 }
 

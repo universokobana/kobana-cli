@@ -50,7 +50,7 @@ load_messages() {
     pt)
       TERMS_URL="https://www.kobana.com.br/termos"
       M_HELLO="Olá! Vamos instalar o CLI da..."
-      M_WINDOWS="No Windows, baixe kobana-windows-amd64.exe em %s"
+      M_WINDOWS="No Windows, baixe kobana-cli-windows-amd64.exe em %s"
       M_UNSUPPORTED_OS="Sistema não suportado: %s"
       M_UNSUPPORTED_ARCH="Arquitetura não suportada: %s"
       M_NEED_CURL="É preciso ter curl ou wget para instalar."
@@ -80,7 +80,7 @@ load_messages() {
     es)
       TERMS_URL="https://www.kobana.com.br/es/terminos"
       M_HELLO="¡Hola! Vamos a instalar el CLI de..."
-      M_WINDOWS="En Windows, descarga kobana-windows-amd64.exe en %s"
+      M_WINDOWS="En Windows, descarga kobana-cli-windows-amd64.exe en %s"
       M_UNSUPPORTED_OS="Sistema no soportado: %s"
       M_UNSUPPORTED_ARCH="Arquitectura no soportada: %s"
       M_NEED_CURL="Se necesita curl o wget para instalar."
@@ -110,7 +110,7 @@ load_messages() {
     *)
       TERMS_URL="https://www.kobana.com.br/en/terms"
       M_HELLO="Hi! Let's install the CLI from..."
-      M_WINDOWS="On Windows, download kobana-windows-amd64.exe from %s"
+      M_WINDOWS="On Windows, download kobana-cli-windows-amd64.exe from %s"
       M_UNSUPPORTED_OS="Unsupported system: %s"
       M_UNSUPPORTED_ARCH="Unsupported architecture: %s"
       M_NEED_CURL="curl or wget is required to install."
@@ -257,7 +257,7 @@ detect_asset() {
     arm64 | aarch64) arch="arm64" ;;
     *) fail "$(msg "$M_UNSUPPORTED_ARCH" "$(uname -m)")" ;;
   esac
-  printf 'kobana-%s-%s' "$os" "$arch"
+  printf 'kobana-cli-%s-%s' "$os" "$arch"
 }
 
 http_get() {

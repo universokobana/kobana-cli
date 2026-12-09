@@ -376,7 +376,7 @@ async fn perform_self_update(version: &str) -> Result<(), KobanaError> {
     use std::os::unix::fs::PermissionsExt;
 
     let target = current_target()?;
-    let asset = format!("kobana-{target}");
+    let asset = format!("kobana-cli-{target}");
     let download_url = format!(
         "https://github.com/universokobana/kobana-cli/releases/download/v{version}/{asset}"
     );
